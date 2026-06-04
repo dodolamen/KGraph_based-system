@@ -1,0 +1,898 @@
+{
+  "entities": [
+    {
+      "name": "angle",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "angle_coeff",
+      "type": "Command"
+    },
+    {
+      "name": "angle_style harmonic",
+      "type": "COMMAND"
+    },
+    {
+      "name": "harmonic",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "angle_style charmm",
+      "type": "COMMAND"
+    },
+    {
+      "name": "charmm",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "angle_style hybrid",
+      "type": "COMMAND"
+    },
+    {
+      "name": "hybrid",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "angle_style none",
+      "type": "COMMAND"
+    },
+    {
+      "name": "none",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "angle_write",
+      "type": "Command"
+    },
+    {
+      "name": "units",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom_modify",
+      "type": "Command"
+    },
+    {
+      "name": "atom_style atomic",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom_style bond",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom_style full",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom_style body",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom_style hybrid",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom_style spin",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom_style template",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom_style tdpd",
+      "type": "COMMAND"
+    },
+    {
+      "name": "Coulomb",
+      "type": "MATERIAL"
+    },
+    {
+      "name": "timestep",
+      "type": "COMMAND"
+    },
+    {
+      "name": "balance",
+      "type": "Command"
+    },
+    {
+      "name": "bond_style hybrid",
+      "type": "COMMAND"
+    },
+    {
+      "name": "bond",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "bond_coeff",
+      "type": "Command"
+    },
+    {
+      "name": "bond_style harmonic",
+      "type": "COMMAND"
+    },
+    {
+      "name": "bond_style fene",
+      "type": "COMMAND"
+    },
+    {
+      "name": "fene",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "bond_style none",
+      "type": "COMMAND"
+    },
+    {
+      "name": "Morse",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "bond_write",
+      "type": "Command"
+    },
+    {
+      "name": "boundary",
+      "type": "COMMAND"
+    },
+    {
+      "name": "change_box",
+      "type": "Command"
+    },
+    {
+      "name": "run",
+      "type": "COMMAND"
+    },
+    {
+      "name": "clear",
+      "type": "Command"
+    },
+    {
+      "name": "comm_modify",
+      "type": "Command"
+    },
+    {
+      "name": "comm_style",
+      "type": "Command"
+    },
+    {
+      "name": "compute temp",
+      "type": "COMMAND"
+    },
+    {
+      "name": "temp",
+      "type": "STYLE"
+    },
+    {
+      "name": "compute ke",
+      "type": "COMMAND"
+    },
+    {
+      "name": "ke",
+      "type": "STYLE"
+    },
+    {
+      "name": "compute pressure",
+      "type": "COMMAND"
+    },
+    {
+      "name": "pressure",
+      "type": "STYLE"
+    },
+    {
+      "name": "compute pe",
+      "type": "COMMAND"
+    },
+    {
+      "name": "pe",
+      "type": "STYLE"
+    },
+    {
+      "name": "compute_modify",
+      "type": "Command"
+    },
+    {
+      "name": "create_atoms",
+      "type": "Command"
+    },
+    {
+      "name": "create_bonds",
+      "type": "Command"
+    },
+    {
+      "name": "create_box",
+      "type": "Command"
+    },
+    {
+      "name": "block of",
+      "type": "MATERIAL"
+    },
+    {
+      "name": "no",
+      "type": "MATERIAL"
+    },
+    {
+      "name": "delete_atoms",
+      "type": "Command"
+    },
+    {
+      "name": "delete_bonds",
+      "type": "Command"
+    },
+    {
+      "name": "dielectric",
+      "type": "Command"
+    },
+    {
+      "name": "dihedral",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "dihedral_coeff",
+      "type": "Command"
+    },
+    {
+      "name": "dihedral_style harmonic",
+      "type": "COMMAND"
+    },
+    {
+      "name": "dihedral_style multi",
+      "type": "COMMAND"
+    },
+    {
+      "name": "multi",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "dihedral_style hybrid",
+      "type": "COMMAND"
+    },
+    {
+      "name": "dihedral_write",
+      "type": "Command"
+    },
+    {
+      "name": "dimension",
+      "type": "Command"
+    },
+    {
+      "name": "displace_atoms",
+      "type": "Command"
+    },
+    {
+      "name": "dynamical_matrix",
+      "type": "Command"
+    },
+    {
+      "name": "echo",
+      "type": "Command"
+    },
+    {
+      "name": "fix nve",
+      "type": "COMMAND"
+    },
+    {
+      "name": "nve",
+      "type": "STYLE"
+    },
+    {
+      "name": "fix nvt",
+      "type": "COMMAND"
+    },
+    {
+      "name": "nvt",
+      "type": "STYLE"
+    },
+    {
+      "name": "fix setforce",
+      "type": "COMMAND"
+    },
+    {
+      "name": "setforce",
+      "type": "STYLE"
+    },
+    {
+      "name": "fix_modify",
+      "type": "Command"
+    },
+    {
+      "name": "POD",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "fitpod_command",
+      "type": "Command"
+    },
+    {
+      "name": "EAM",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "geturl",
+      "type": "Command"
+    },
+    {
+      "name": "compute reduce",
+      "type": "COMMAND"
+    },
+    {
+      "name": "reduce",
+      "type": "STYLE"
+    },
+    {
+      "name": "group",
+      "type": "Command"
+    },
+    {
+      "name": "Water",
+      "type": "MATERIAL"
+    },
+    {
+      "name": "Oxygen",
+      "type": "MATERIAL"
+    },
+    {
+      "name": "Hydrogen",
+      "type": "MATERIAL"
+    },
+    {
+      "name": "group2ndx",
+      "type": "Command"
+    },
+    {
+      "name": "fix compute",
+      "type": "COMMAND"
+    },
+    {
+      "name": "fix hyper",
+      "type": "COMMAND"
+    },
+    {
+      "name": "hyper",
+      "type": "Command"
+    },
+    {
+      "name": "compute keyword",
+      "type": "COMMAND"
+    },
+    {
+      "name": "keyword",
+      "type": "STYLE"
+    },
+    {
+      "name": "compute event",
+      "type": "COMMAND"
+    },
+    {
+      "name": "event",
+      "type": "STYLE"
+    },
+    {
+      "name": "dump dump-ID",
+      "type": "COMMAND"
+    },
+    {
+      "name": "dump-ID",
+      "type": "STYLE"
+    },
+    {
+      "name": "dump 5",
+      "type": "COMMAND"
+    },
+    {
+      "name": "5",
+      "type": "STYLE"
+    },
+    {
+      "name": "minimize",
+      "type": "COMMAND"
+    },
+    {
+      "name": "bias",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "if",
+      "type": "Command"
+    },
+    {
+      "name": "improper",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "improper_coeff",
+      "type": "Command"
+    },
+    {
+      "name": "improper_style harmonic",
+      "type": "COMMAND"
+    },
+    {
+      "name": "improper_style cvff",
+      "type": "COMMAND"
+    },
+    {
+      "name": "cvff",
+      "type": "POTENTIAL"
+    },
+    {
+      "name": "improper_style hybrid",
+      "type": "COMMAND"
+    },
+    {
+      "name": "improper_style none",
+      "type": "COMMAND"
+    },
+    {
+      "name": "include",
+      "type": "Command"
+    },
+    {
+      "name": "info",
+      "type": "Command"
+    },
+    {
+      "name": "dump atom",
+      "type": "COMMAND"
+    },
+    {
+      "name": "atom",
+      "type": "STYLE"
+    },
+    {
+      "name": "jump",
+      "type": "Command"
+    },
+    {
+      "name": "kim_commands",
+      "type": "Command"
+    },
+    {
+      "name": "compute yes",
+      "type": "COMMAND"
+    },
+    {
+      "name": "yes",
+      "type": "STYLE"
+    },
+    {
+      "name": "kspace_modify",
+      "type": "Command"
+    },
+    {
+      "name": "label",
+      "type": "Command"
+    },
+    {
+      "name": "labelmap",
+      "type": "Command"
+    },
+    {
+      "name": "lattice",
+      "type": "Command"
+    },
+    {
+      "name": "log",
+      "type": "Command"
+    },
+    {
+      "name": "mass",
+      "type": "Command"
+    },
+    {
+      "name": "atomic",
+      "type": "Thing"
+    },
+    {
+      "name": "full",
+      "type": "Thing"
+    },
+    {
+      "name": "template",
+      "type": "Thing"
+    }
+  ],
+  "relations": [
+    {
+      "source": "angle_coeff",
+      "target": "angle",
+      "relation": "mentions"
+    },
+    {
+      "source": "angle_style harmonic",
+      "target": "harmonic",
+      "relation": "has_style"
+    },
+    {
+      "source": "angle_style charmm",
+      "target": "charmm",
+      "relation": "has_style"
+    },
+    {
+      "source": "angle_style hybrid",
+      "target": "hybrid",
+      "relation": "has_style"
+    },
+    {
+      "source": "angle_style none",
+      "target": "none",
+      "relation": "has_style"
+    },
+    {
+      "source": "angle_write",
+      "target": "none",
+      "relation": "mentions"
+    },
+    {
+      "source": "atom_modify",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "atom_style atomic",
+      "target": "atomic",
+      "relation": "has_style"
+    },
+    {
+      "source": "atom_style bond",
+      "target": "bond",
+      "relation": "has_style"
+    },
+    {
+      "source": "atom_style full",
+      "target": "full",
+      "relation": "has_style"
+    },
+    {
+      "source": "atom_style hybrid",
+      "target": "hybrid",
+      "relation": "has_style"
+    },
+    {
+      "source": "atom_style template",
+      "target": "template",
+      "relation": "has_style"
+    },
+    {
+      "source": "balance",
+      "target": "timestep",
+      "relation": "mentions"
+    },
+    {
+      "source": "bond_style hybrid",
+      "target": "hybrid",
+      "relation": "has_style"
+    },
+    {
+      "source": "bond_coeff",
+      "target": "bond",
+      "relation": "mentions"
+    },
+    {
+      "source": "bond_style harmonic",
+      "target": "harmonic",
+      "relation": "has_style"
+    },
+    {
+      "source": "bond_style fene",
+      "target": "fene",
+      "relation": "has_style"
+    },
+    {
+      "source": "bond_style hybrid",
+      "target": "hybrid",
+      "relation": "has_style"
+    },
+    {
+      "source": "bond_style none",
+      "target": "none",
+      "relation": "has_style"
+    },
+    {
+      "source": "bond_write",
+      "target": "Morse",
+      "relation": "mentions"
+    },
+    {
+      "source": "boundary",
+      "target": "boundary",
+      "relation": "mentions"
+    },
+    {
+      "source": "change_box",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "clear",
+      "target": "run",
+      "relation": "mentions"
+    },
+    {
+      "source": "comm_modify",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "comm_style",
+      "target": "timestep",
+      "relation": "mentions"
+    },
+    {
+      "source": "compute temp",
+      "target": "temp",
+      "relation": "has_style"
+    },
+    {
+      "source": "compute ke",
+      "target": "ke",
+      "relation": "has_style"
+    },
+    {
+      "source": "compute pressure",
+      "target": "pressure",
+      "relation": "has_style"
+    },
+    {
+      "source": "compute pe",
+      "target": "pe",
+      "relation": "has_style"
+    },
+    {
+      "source": "compute_modify",
+      "target": "pe",
+      "relation": "mentions"
+    },
+    {
+      "source": "create_atoms",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "create_bonds",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "create_box",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "delete_atoms",
+      "target": "no",
+      "relation": "mentions"
+    },
+    {
+      "source": "delete_bonds",
+      "target": "no",
+      "relation": "mentions"
+    },
+    {
+      "source": "dielectric",
+      "target": "no",
+      "relation": "mentions"
+    },
+    {
+      "source": "dihedral_coeff",
+      "target": "dihedral",
+      "relation": "mentions"
+    },
+    {
+      "source": "dihedral_style harmonic",
+      "target": "harmonic",
+      "relation": "has_style"
+    },
+    {
+      "source": "dihedral_style multi",
+      "target": "multi",
+      "relation": "has_style"
+    },
+    {
+      "source": "dihedral_style hybrid",
+      "target": "hybrid",
+      "relation": "has_style"
+    },
+    {
+      "source": "dihedral_write",
+      "target": "hybrid",
+      "relation": "mentions"
+    },
+    {
+      "source": "dimension",
+      "target": "run",
+      "relation": "mentions"
+    },
+    {
+      "source": "displace_atoms",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "dynamical_matrix",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "echo",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "fix nve",
+      "target": "nve",
+      "relation": "has_style"
+    },
+    {
+      "source": "fix nvt",
+      "target": "nvt",
+      "relation": "has_style"
+    },
+    {
+      "source": "fix setforce",
+      "target": "setforce",
+      "relation": "has_style"
+    },
+    {
+      "source": "fix_modify",
+      "target": "timestep",
+      "relation": "mentions"
+    },
+    {
+      "source": "fitpod_command",
+      "target": "POD",
+      "relation": "mentions"
+    },
+    {
+      "source": "geturl",
+      "target": "EAM",
+      "relation": "mentions"
+    },
+    {
+      "source": "fix nve",
+      "target": "nve",
+      "relation": "has_style"
+    },
+    {
+      "source": "compute pe",
+      "target": "pe",
+      "relation": "has_style"
+    },
+    {
+      "source": "compute reduce",
+      "target": "reduce",
+      "relation": "has_style"
+    },
+    {
+      "source": "group",
+      "target": "run",
+      "relation": "mentions"
+    },
+    {
+      "source": "group2ndx",
+      "target": "Hydrogen",
+      "relation": "mentions"
+    },
+    {
+      "source": "fix hyper",
+      "target": "hyper",
+      "relation": "has_style"
+    },
+    {
+      "source": "compute keyword",
+      "target": "keyword",
+      "relation": "has_style"
+    },
+    {
+      "source": "compute event",
+      "target": "event",
+      "relation": "has_style"
+    },
+    {
+      "source": "dump dump-ID",
+      "target": "dump-ID",
+      "relation": "has_style"
+    },
+    {
+      "source": "dump 5",
+      "target": "5",
+      "relation": "has_style"
+    },
+    {
+      "source": "hyper",
+      "target": "bias",
+      "relation": "mentions"
+    },
+    {
+      "source": "if",
+      "target": "run",
+      "relation": "mentions"
+    },
+    {
+      "source": "improper_coeff",
+      "target": "improper",
+      "relation": "mentions"
+    },
+    {
+      "source": "improper_style harmonic",
+      "target": "harmonic",
+      "relation": "has_style"
+    },
+    {
+      "source": "improper_style cvff",
+      "target": "cvff",
+      "relation": "has_style"
+    },
+    {
+      "source": "improper_style hybrid",
+      "target": "hybrid",
+      "relation": "has_style"
+    },
+    {
+      "source": "improper_style none",
+      "target": "none",
+      "relation": "has_style"
+    },
+    {
+      "source": "include",
+      "target": "run",
+      "relation": "mentions"
+    },
+    {
+      "source": "info",
+      "target": "info",
+      "relation": "mentions"
+    },
+    {
+      "source": "dump atom",
+      "target": "atom",
+      "relation": "has_style"
+    },
+    {
+      "source": "jump",
+      "target": "run",
+      "relation": "mentions"
+    },
+    {
+      "source": "kim_commands",
+      "target": "run",
+      "relation": "mentions"
+    },
+    {
+      "source": "compute yes",
+      "target": "yes",
+      "relation": "has_style"
+    },
+    {
+      "source": "kspace_modify",
+      "target": "minimize",
+      "relation": "mentions"
+    },
+    {
+      "source": "label",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "labelmap",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "lattice",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "log",
+      "target": "units",
+      "relation": "mentions"
+    },
+    {
+      "source": "mass",
+      "target": "units",
+      "relation": "mentions"
+    }
+  ]
+}

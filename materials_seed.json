@@ -1,0 +1,128 @@
+{
+  "materials": [
+    {
+      "name": "Al",
+      "aliases": ["Aluminum", "aluminum"],
+      "description": "Aluminum (metal). Commonly modeled with EAM-type potentials in LAMMPS examples."
+    },
+    {
+      "name": "Cu",
+      "aliases": ["Copper", "copper"],
+      "description": "Copper (metal). Commonly modeled with EAM-type potentials."
+    },
+    {
+      "name": "Fe",
+      "aliases": ["Iron", "iron"],
+      "description": "Iron (metal). Commonly modeled with EAM/MEAM-type potentials."
+    },
+    {
+      "name": "Si",
+      "aliases": ["Silicon", "silicon"],
+      "description": "Silicon. Commonly modeled with Stillinger-Weber or Tersoff potentials."
+    },
+    {
+      "name": "Ar",
+      "aliases": ["Argon", "argon"],
+      "description": "Argon (noble gas). Often used as Lennard-Jones test system."
+    },
+    {
+      "name": "Water",
+      "aliases": ["water", "H2O", "h2o"],
+      "description": "Water. Typically modeled with molecular potentials (e.g., TIP3P/TIP4P) in LAMMPS ecosystems."
+    },
+    {
+      "name": "SiO2",
+      "aliases": ["silica", "SiO2", "sio2"],
+      "description": "Silica (SiO2). Often modeled with Buckingham-type potentials in classical MD."
+    },
+    {
+      "name": "Graphene",
+      "aliases": ["graphene", "C-2D", "Graphite"],
+      "description": "2D Carbon structure. Usually modeled with AIREBO or Tersoff potentials."
+    },
+    {
+      "name": "PE",
+      "aliases": ["Polyethylene", "polyethylene", "Alkane"],
+      "description": "Common polymer. Modeled with united-atom (TraPPE) or all-atom (OPLS-AA) force fields."
+    },
+    {
+      "name": "TiO2",
+      "aliases": ["Titania", "titanium dioxide"],
+      "description": "Metal oxide. Often requires long-range Coulombic interactions (PPPM)."
+    },
+    {
+      "name": "Ni-Al",
+      "aliases": ["Nickel-Aluminum", "NiAl"],
+      "description": "Intermetallic alloy. Classic system for EAM potential studies."
+    }
+  ],
+  "rules": [
+    {
+      "material": "Al",
+      "units": "metal",
+      "atom_style": "atomic",
+      "potentials": ["EAM", "MEAM"]
+    },
+    {
+      "material": "Cu",
+      "units": "metal",
+      "atom_style": "atomic",
+      "potentials": ["EAM"]
+    },
+    {
+      "material": "Fe",
+      "units": "metal",
+      "atom_style": "atomic",
+      "potentials": ["EAM", "MEAM"]
+    },
+    {
+      "material": "Si",
+      "units": "metal",
+      "atom_style": "atomic",
+      "potentials": ["Stillinger-Weber", "Tersoff"]
+    },
+    {
+      "material": "Ar",
+      "units": "lj",
+      "atom_style": "atomic",
+      "potentials": ["Lennard-Jones"]
+    },
+    {
+      "material": "Water",
+      "units": "real",
+      "atom_style": "full",
+      "potentials": ["TIP3P", "TIP4P"]
+    },
+    {
+      "material": "SiO2",
+      "units": "metal",
+      "atom_style": "atomic",
+      "potentials": ["Buckingham"]
+    },
+    {
+      "material": "Graphene",
+      "units": "metal",
+      "atom_style": "atomic",
+      "potentials": ["AIREBO", "Tersoff", "REBO"]
+    },
+    {
+      "material": "PE",
+      "units": "real",
+      "atom_style": "full",
+      "potentials": ["OPLS-AA", "TraPPE", "ReaxFF"]
+    },
+    {
+      "material": "TiO2",
+      "units": "metal",
+      "atom_style": "charge",
+      "potentials": ["Matsui-Akaogi", "Comb3"]
+    },
+    {
+      "material": "Ni-Al",
+      "units": "metal",
+      "atom_style": "atomic",
+      "potentials": ["EAM"]
+    }
+  ]
+}
+

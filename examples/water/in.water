@@ -1,0 +1,40 @@
+# SPCE 水模型 NVT 模拟（经典水体系，含精准参数）
+units           real
+atom_style      full
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  charmm
+improper_style  charmm
+
+# 读取水分子拓扑（SPCE 模型）
+read_data       spce.data
+
+# 势函数参数（SPCE 水精准参数，非通用 1.0）
+pair_style      lj/cut/coul/long 10.0
+pair_coeff      * * 0.1553 3.166  # ε=0.1553 kcal/mol, σ=3.166 Å
+bond_coeff      1 1000.0 1.0  # O-H 键
+angle_coeff     1 100.0 109.47  # H-O-H 角
+
+# 长程库仑相互作用
+kspace_style    pppm 1e-5
+
+# 模拟设置
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check no
+timestep        2.0
+
+# 能量最小化（先弛豫结构）
+min_style       cg
+minimize        1e-4 1e-6 1000 10000
+
+# NVT 系综（控温 300K）
+velocity        all create 300.0 12345
+fix             1 all nvt temp 300.0 300.0 100.0
+
+# 输出设置
+thermo          100
+dump            1 all atom 100 dump.water
+dump_modify     1 sort id
+
+# 运行模拟
+run             1000

@@ -1,0 +1,31 @@
+# 铜（Cu）熔化模拟（高温 MD，金属体系经典案例）
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 构建 Cu 晶胞（面心立方，晶格常数 3.615 Å）
+lattice         fcc 3.615
+region          box block 0 6 0 6 0 6
+create_box      1 box
+create_atoms    1 box
+mass            1 63.546
+
+# EAM 势函数（Cu 熔化模拟专用）
+pair_style      eam
+pair_coeff      * * Cu01.eam Cu
+
+# 能量最小化（室温弛豫）
+min_style       cg
+minimize        1e-4 1e-6 1000 10000
+
+# 升温至熔化温度（1356K）
+velocity        all create 300.0 12345
+fix             1 all nvt temp 300.0 1356.0 100.0
+run             5000
+
+# 熔化后 NVE 模拟（无控温）
+unfix           1
+fix             2 all nve
+thermo          100
+dump            1 all atom 100 dump.melt
+run             1000

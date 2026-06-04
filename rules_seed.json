@@ -1,0 +1,207 @@
+{
+  "rules": [
+    {
+      "name": "Ensemble=NVT requires thermostat chain",
+      "if_ensemble": "NVT",
+      "priority": 100,
+      "description": "If ensemble is NVT, the workflow must include timestep, fix nvt, thermo, and run."
+    },
+    {
+      "name": "Ensemble=NPT requires barostat chain",
+      "if_ensemble": "NPT",
+      "priority": 100,
+      "description": "If ensemble is NPT, the workflow must include timestep, fix npt, thermo, and run."
+    },
+    {
+      "name": "Ensemble=NVE requires integrator",
+      "if_ensemble": "NVE",
+      "priority": 100,
+      "description": "If ensemble is NVE, the workflow must include timestep (optional), fix nve, thermo, and run."
+    },
+    {
+      "name": "Energy Minimization",
+      "if_ensemble": "MIN",
+      "priority": 200,
+      "description": "Required to remove overlaps and reach local energy minimum before MD."
+    },
+    {
+      "name": "Tensile Loading",
+      "if_ensemble": "DEFORM",
+      "priority": 150,
+      "description": "Mechanical testing setup using fix deform to stretch the simulation box."
+    },
+    {
+      "name": "Thermal Quench",
+      "if_ensemble": "QUENCH",
+      "priority": 120,
+      "description": "Rapid cooling process from high to low temperature to create amorphous states."
+    }
+  ],
+  "step_templates": [
+    {
+      "id": "step_init",
+      "name": "Initialize and read system",
+      "module": "module1_初始化与建模",
+      "order": 10,
+      "commands": [
+        "units ${UNITS}",
+        "atom_style ${ATOM_STYLE}",
+        "read_data ${DATA_FILE}"
+      ],
+      "placeholders": {
+        "${UNITS}": "units style (e.g., metal/real/lj)",
+        "${ATOM_STYLE}": "atom_style choice (e.g., atomic/full)",
+        "${DATA_FILE}": "path to LAMMPS data file"
+      }
+    },
+    {
+      "id": "step_forcefield",
+      "name": "Force field / potential",
+      "module": "module2_力场设置",
+      "order": 20,
+      "commands": [
+        "pair_style ${PAIR_STYLE}",
+        "pair_coeff ${PAIR_COEFF}"
+      ],
+      "placeholders": {
+        "${PAIR_STYLE}": "e.g., eam / sw / tersoff / lj/cut ...",
+        "${PAIR_COEFF}": "coeffs or potential file(s)"
+      }
+    },
+    {
+      "id": "step_nvt",
+      "name": "NVT control",
+      "module": "module3_模拟过程控制",
+      "order": 30,
+      "commands": [
+        "timestep ${TIMESTEP}",
+        "fix 1 all nvt temp ${T_START} ${T_STOP} ${TDAMP}",
+        "thermo ${THERMO_EVERY}",
+        "thermo_style custom step temp press pe ke etotal",
+        "run ${NSTEPS}"
+      ],
+      "placeholders": {
+        "${TIMESTEP}": "timestep size",
+        "${T_START}": "start temperature",
+        "${T_STOP}": "target temperature",
+        "${TDAMP}": "temperature damping",
+        "${THERMO_EVERY}": "thermo output frequency",
+        "${NSTEPS}": "run steps"
+      }
+    },
+    {
+      "id": "step_npt",
+      "name": "NPT control",
+      "module": "module3_模拟过程控制",
+      "order": 30,
+      "commands": [
+        "timestep ${TIMESTEP}",
+        "fix 1 all npt temp ${T_START} ${T_STOP} ${TDAMP} iso ${P_START} ${P_STOP} ${PDAMP}",
+        "thermo ${THERMO_EVERY}",
+        "thermo_style custom step temp press pe ke etotal",
+        "run ${NSTEPS}"
+      ],
+      "placeholders": {
+        "${TIMESTEP}": "timestep size",
+        "${T_START}": "start temperature",
+        "${T_STOP}": "target temperature",
+        "${TDAMP}": "temperature damping",
+        "${P_START}": "start pressure",
+        "${P_STOP}": "target pressure",
+        "${PDAMP}": "pressure damping",
+        "${THERMO_EVERY}": "thermo output frequency",
+        "${NSTEPS}": "run steps"
+      }
+    },
+    {
+      "id": "step_nve",
+      "name": "NVE integration",
+      "module": "module3_模拟过程控制",
+      "order": 30,
+      "commands": [
+        "timestep ${TIMESTEP}",
+        "fix 1 all nve",
+        "thermo ${THERMO_EVERY}",
+        "thermo_style custom step temp press pe ke etotal",
+        "run ${NSTEPS}"
+      ],
+      "placeholders": {
+        "${TIMESTEP}": "timestep size",
+        "${THERMO_EVERY}": "thermo output frequency",
+        "${NSTEPS}": "run steps"
+      }
+    },
+    {
+      "id": "step_output",
+      "name": "Output (log/dump)",
+      "module": "module4_分析与输出",
+      "order": 40,
+      "commands": [
+        "log ${LOG_FILE}",
+        "dump 1 all custom ${DUMP_EVERY} ${DUMP_FILE} id type x y z",
+        "dump_modify 1 sort id"
+      ],
+      "placeholders": {
+        "${LOG_FILE}": "log.lammps",
+        "${DUMP_EVERY}": "dump frequency",
+        "${DUMP_FILE}": "dump.lammpstrj"
+      }
+      
+    },  
+    {
+      "id": "step_minimize",
+      "name": "Energy Minimization",
+      "module": "module3_模拟过程控制",
+      "order": 15,
+      "commands": [
+        "min_style cg",
+        "minimize ${ETOL} ${FTOL} ${MAX_ITER} ${MAX_EVAL}"
+      ],
+      "placeholders": {
+        "${ETOL}": "Energy tolerance",
+        "${FTOL}": "Force tolerance",
+        "${MAX_ITER}": "Max iterations",
+        "${MAX_EVAL}": "Max evaluations"
+      }
+    },
+    {
+      "id": "step_deform",
+      "name": "Uniaxial Deformation",
+      "module": "module3_模拟过程控制",
+      "order": 35,
+      "commands": [
+        "fix 2 all deform 1 x erate ${ERATE} units box",
+        "run ${NSTEPS_DEFORM}"
+      ],
+      "placeholders": {
+        "${ERATE}": "Engineering strain rate (1/time_units)",
+        "${NSTEPS_DEFORM}": "Steps to reach target strain"
+      }
+    },
+    {
+      "id": "step_quench",
+      "name": "Cooling Protocol",
+      "module": "module3_模拟过程控制",
+      "order": 32,
+      "commands": [
+        "fix 1 all nvt temp ${T_HIGH} ${T_LOW} ${TDAMP}",
+        "run ${NSTEPS_QUENCH}"
+      ],
+      "placeholders": {
+        "${T_HIGH}": "Initial high temperature",
+        "${T_LOW}": "Target low temperature",
+        "${NSTEPS_QUENCH}": "Cooling duration"
+      }
+    }
+  ],
+  "rule_to_steps": [
+    { "rule": "Ensemble=NVT requires thermostat chain", "steps": ["step_init", "step_forcefield", "step_nvt", "step_output"] },
+    { "rule": "Ensemble=NPT requires barostat chain", "steps": ["step_init", "step_forcefield", "step_npt", "step_output"] },
+    { "rule": "Ensemble=NVE requires integrator", "steps": ["step_init", "step_forcefield", "step_nve", "step_output"] },
+    { "rule": "Energy Minimization", "steps": ["step_init", "step_forcefield", "step_minimize", "step_output"] },
+    { "rule": "Tensile Loading", "steps": ["step_init", "step_forcefield", "step_nvt", "step_deform", "step_output"] },
+    { "rule": "Thermal Quench", "steps": ["step_init", "step_forcefield", "step_quench", "step_output"] }
+  ]
+
+}
+

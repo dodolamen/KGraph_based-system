@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KG System</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="box">
+
+<header>
+    <h1>基于知识图谱的 LAMMPS 模拟推理系统</h1>
+    <p style="color:#555;">查询实体、生成命令并运行模拟</p>
+</header>
+
+<form method="post">
+    <input type="hidden" name="jobid">
+    <button type="submit" name="action" value="view_job" style="display:none;"></button>
+    <input name="q" placeholder="问我知识图谱里的实体...">
+    <button type="submit">查询</button>
+    <button type="submit" name="action" value="show_graph">显示实体图</button>
+    <button type="submit" name="action" value="show_triples">显示三元组</button>
+    <button type="submit" name="action" value="generate_commands">生成命令建议</button>
+    <button type="submit" name="action" value="rules_cmds">材料/目标推理</button>
+    <button type="submit" name="action" value="list_jobs">查看任务列表</button>
+    <br><br>
+    材料: <input name="material" placeholder="e.g. Water">
+    目标: <input name="goal" placeholder="e.g. energy minimization">
+    <br><br>
+    <label>按关系查询：</label>
+    <input name="predicate" placeholder="predicate name">
+    <button type="submit" name="action" value="query_pred">查询关系</button>
+    <br><br>
+    <!-- job submission -->
+    <fieldset>
+      <legend>提交仿真任务</legend>
+      材料: <input name="material" placeholder="e.g. Water">
+      势函数: <input name="potential" placeholder="e.g. lj/cut">
+      <br>
+      命令 (多行):<br>
+      <textarea name="commands" rows="4" cols="60"></textarea><br>
+      <button type="submit" name="action" value="submit_job">提交</button>
+    </fieldset>
+    <div>示例关系：
+        <a href="#" onclick="document.querySelector('input[name=predicate]').value='uses_potential';document.querySelector('form').submit();return false;">uses_potential</a>,
+        <a href="#" onclick="document.querySelector('input[name=predicate]').value='applies_to';document.querySelector('form').submit();return false;">applies_to</a>,
+        <a href="#" onclick="document.querySelector('input[name=predicate]').value='related_to';document.querySelector('form').submit();return false;">related_to</a>
+    </div>
+</form>
+
+<div class="ans">{{answer}}</div>
+
+{% if triples %}
+<h3>三元组 (subject predicate object)</h3>
+<table border="1">
+<tr><th>Subject</th><th>Predicate</th><th>Object</th></tr>
+{% for t in triples %}
+<tr><td>{{t.subject}}</td><td>{{t.predicate}}</td><td>{{t.object}}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+
+{% if hints %}
+<h3>命令建议</h3>
+<pre>
+{% for line in hints %}{{line}}
+{% endfor %}
+</pre>
+{% endif %}
+
+{% if job_list %}
+<h3>任务列表</h3>
+<table border="1">
+<tr><th>ID</th><th>材料</th><th>势函数</th><th>状态</th></tr>
+{% for j in job_list %}
+<tr>
+<td><a href="#" onclick="document.querySelector('input[name=jobid]').value='{{j.id}}';document.querySelector('button[name=action][value=view_job]').click();return false;">{{j.id[:8]}}</a></td>
+<td>{{j.material}}</td><td>{{j.potential}}</td><td>{{j.status}}</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+
+{% if job_detail %}
+<h3>任务详情 {{job_detail.id}}</h3>
+<p>材料：{{job_detail.material}} &nbsp; 势函数：{{job_detail.potential}}</p>
+<p>状态：{{job_detail.status}}</p>
+{% if job_detail.log %}
+<h4>日志</h4>
+<pre>{{job_detail.log}}</pre>
+{% endif %}
+{% if job_detail.energy %}
+<h4>能量曲线</h4>
+<canvas id="energyChart"></canvas>
+<script>
+const data = {
+    labels: [
+        {% for e in job_detail.energy %}{{e[0]}}, {% endfor %}
+    ],
+    datasets: [{
+        label: 'E(total)',
+        data: [
+            {% for e in job_detail.energy %}{{e[1]}}, {% endfor %}
+        ],
+        borderColor: 'rgb(75, 192, 192)',
+        fill: false
+    }]
+};
+new Chart(document.getElementById('energyChart'),{
+    type:'line',
+    data:data,
+    options:{responsive:true}
+});
+</script>
+{% endif %}
+{% endif %}
+
+{% if rules_result %}
+<h3>规则推理结果</h3>
+<p>潜在势函数：{{ rules_result.potentials | join(', ') }}</p>
+<p>推荐命令：</p>
+<pre>
+{% for cmd in rules_result.commands %}{{cmd}}
+{% endfor %}
+</pre>
+<p>备注：{{ rules_result.notes | join('; ') }}</p>
+{% endif %}
+{% if graph %}
+<canvas id="g"></canvas>
+<script>
+new Chart(document.getElementById('g'),{
+type:'bar',
+data:{
+labels:[
+{% for n in graph %}
+"{{n.name}}",
+{% endfor %}
+],
+datasets:[{data:[
+{% for n in graph %}
+1,
+{% endfor %}
+]}]
+}
+});
+</script>
+{% endif %}
+
+<footer>
+    &copy; 2026 LAMMPS KG 系统 • Powered by Python/Flask/Streamlit
+</footer>
+</div>
+</body>
+</html>

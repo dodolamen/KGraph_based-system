@@ -1,0 +1,26 @@
+# 铁（Fe）EAM 势模拟（体心立方金属经典案例）
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 构建 Fe 晶胞（体心立方，晶格常数 2.87 Å）
+lattice         bcc 2.87
+region          box block 0 8 0 8 0 8
+create_box      1 box
+create_atoms    1 box
+mass            1 55.845
+
+# EAM 势函数（Fe 精准参数）
+pair_style      eam
+pair_coeff      * * Fe_mm.eam Fe
+
+# 能量最小化
+min_style       cg
+minimize        1e-4 1e-6 1000 10000
+
+# NPT 模拟（300K，1 atm）
+velocity        all create 300.0 12345
+fix             1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0
+thermo          100
+dump            1 all atom 100 dump.eam
+run             1000

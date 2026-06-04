@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KG System</title>
+<style>
+/* 全局样式优化 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.box {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+header h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #7f8c8d;
+    font-size: 16px;
+}
+
+/* 表单样式 */
+form {
+    margin-bottom: 30px;
+}
+
+input[type="text"], textarea, input[type="hidden"] {
+    padding: 8px 12px;
+    margin: 5px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 300px;
+}
+
+textarea {
+    width: 600px;
+    resize: vertical;
+}
+
+button {
+    padding: 8px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 4px;
+    background-color: #3498db;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+button[type="submit"]:first-of-type {
+    background-color: #2ecc71;
+}
+
+button[type="submit"]:first-of-type:hover {
+    background-color: #27ae60;
+}
+
+fieldset {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 4px;
+}
+
+legend {
+    padding: 0 10px;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+/* 结果展示样式 */
+.ans {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+h3 {
+    color: #2c3e50;
+    margin: 20px 0 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+table th, table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+table th {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+}
+
+table tr:hover {
+    background-color: #f5f5f5;
+}
+
+pre {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    border: 1px solid #ddd;
+    margin: 10px 0;
+}
+
+/* 错误提示样式 */
+.error {
+    padding: 15px;
+    background-color: #ffebee;
+    border-left: 4px solid #e53935;
+    color: #c62828;
+    margin: 15px 0;
+    border-radius: 4px;
+}
+
+/* 页脚样式 */
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    color: #7f8c8d;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* 链接样式 */
+a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 示例关系链接样式 */
+.example-link {
+    margin: 0 5px;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="box">
+    <header>
+        <h1>基于知识图谱的 LAMMPS 模拟推理系统</h1>
+        <p style="color:#555;">查询实体、生成命令并运行模拟</p>
+    </header>
+
+    <!-- 错误提示区域 -->
+    {% if error %}
+    <div class="error">{{error}}</div>
+    {% endif %}
+
+    <form method="post">
+        <!-- 实体查询区域 -->
+        <fieldset>
+            <legend>实体/关系查询</legend>
+            <input name="q" placeholder="问我知识图谱里的实体...">
+            <button type="submit">查询</button>
+            <button type="submit" name="action" value="show_graph">显示实体图</button>
+            <button type="submit" name="action" value="show_triples">显示三元组</button>
+            <br><br>
+            <label>按关系查询：</label>
+            <input name="predicate" placeholder="predicate name">
+            <button type="submit" name="action" value="query_pred">查询关系</button>
+            <div style="margin-top:10px;">
+                示例关系：
+                <a href="#" onclick="document.querySelector('input[name=predicate]').value='uses_potential';document.querySelector('form').submit();return false;" class="example-link">uses_potential</a>,
+                <a href="#" onclick="document.querySelector('input[name=predicate]').value='applies_to';document.querySelector('form').submit();return false;" class="example-link">applies_to</a>,
+                <a href="#" onclick="document.querySelector('input[name=predicate]').value='related_to';document.querySelector('form').submit();return false;" class="example-link">related_to</a>
+            </div>
+        </fieldset>
+
+        <!-- 命令生成/推理区域 -->
+        <fieldset>
+            <legend>命令生成与规则推理</legend>
+            <button type="submit" name="action" value="generate_commands">生成命令建议</button>
+            <button type="submit" name="action" value="rules_cmds">材料/目标推理</button>
+            <button type="submit" name="action" value="list_jobs">查看任务列表</button>
+            <br><br>
+            材料: <input name="material" placeholder="e.g. Water">
+            目标: <input name="goal" placeholder="e.g. energy minimization">
+        </fieldset>
+
+        <!-- 仿真任务提交区域 -->
+        <fieldset>
+            <legend>提交仿真任务</legend>
+            <!-- 修复：修改为 job_material 避免参数冲突 -->
+            材料: <input name="job_material" placeholder="e.g. Water">
+            势函数: <input name="potential" placeholder="e.g. lj/cut">
+            <br>
+            命令 (多行):<br>
+            <textarea name="commands" rows="4" cols="60" placeholder="输入LAMMPS命令，每行一条"></textarea><br>
+            <button type="submit" name="action" value="submit_job">提交</button>
+        </fieldset>
+    </form>
+
+    <!-- 通用回答展示区 -->
+    <div class="ans">{{answer}}</div>
+
+    <!-- 三元组展示 -->
+    {% if triples %}
+    <h3>三元组 (subject predicate object)</h3>
+    <table>
+        <tr><th>Subject</th><th>Predicate</th><th>Object</th></tr>
+        {% for t in triples %}
+        <tr><td>{{t.subject}}</td><td>{{t.predicate}}</td><td>{{t.object}}</td></tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+    <!-- 命令建议展示 -->
+    {% if hints %}
+    <h3>命令建议</h3>
+    <pre>
+{% for line in hints %}{{line}}
+{% endfor %}
+    </pre>
+    {% endif %}
+
+    <!-- 任务列表展示 -->
+    {% if job_list %}
+    <h3>任务列表</h3>
+    <table>
+        <tr><th>ID</th><th>材料</th><th>势函数</th><th>状态</th></tr>
+        {% for j in job_list %}
+        <tr>
+            <!-- 优化：直接跳转路由，替代原有隐藏按钮逻辑 -->
+            <td><a href="/view_job/{{j.id}}">{{j.id[:8]}}</a></td>
+            <td>{{j.material}}</td>
+            <td>{{j.potential}}</td>
+            <td>{{j.status}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+    <!-- 任务详情展示 -->
+    {% if job_detail %}
+    <h3>任务详情 {{job_detail.id}}</h3>
+    <p>材料：{{job_detail.material}} &nbsp; 势函数：{{job_detail.potential}}</p>
+    <p>状态：{{job_detail.status}}</p>
+    
+    {% if job_detail.log %}
+    <h4>日志</h4>
+    <pre>{{job_detail.log}}</pre>
+    {% endif %}
+    
+    {% if job_detail.energy %}
+    <h4>能量曲线</h4>
+    <canvas id="energyChart" style="max-height: 400px;"></canvas>
+    <script>
+    const energyData = {
+        labels: [
+            {% for e in job_detail.energy %}{{e[0]}}, {% endfor %}
+        ],
+        datasets: [{
+            label: 'E(total)',
+            data: [
+                {% for e in job_detail.energy %}{{e[1]}}, {% endfor %}
+            ],
+            borderColor: 'rgb(75, 192, 192)',
+            fill: false,
+            tension: 0.1
+        }]
+    };
+    new Chart(document.getElementById('energyChart'),{
+        type:'line',
+        data:energyData,
+        options:{
+            responsive:true,
+            scales: {
+                x: { title: { display: true, text: '步数' } },
+                y: { title: { display: true, text: '能量值' } }
+            }
+        }
+    });
+    </script>
+    {% endif %}
+    {% endif %}
+
+    <!-- 规则推理结果展示 -->
+    {% if rules_result %}
+    <h3>规则推理结果</h3>
+    <p>潜在势函数：{{ rules_result.potentials | join(', ') }}</p>
+    <p>推荐命令：</p>
+    <pre>
+{% for cmd in rules_result.commands %}{{cmd}}
+{% endfor %}
+    </pre>
+    <p>备注：{{ rules_result.notes | join('; ') }}</p>
+    {% endif %}
+
+    <!-- 实体图展示 -->
+    {% if graph %}
+    <h3>实体分布图</h3>
+    <canvas id="g" style="max-height: 400px;"></canvas>
+    <script>
+    new Chart(document.getElementById('g'),{
+        type:'bar',
+        data:{
+            labels:[
+                {% for n in graph %}
+                "{{n.name}}",
+                {% endfor %}
+            ],
+            datasets:[{
+                label: '实体数量',
+                data:[
+                    {% for n in graph %}
+                    1,
+                    {% endfor %}
+                ],
+                backgroundColor: 'rgba(52, 152, 219, 0.7)'
+            }]
+        },
+        options:{
+            responsive:true,
+            scales: {
+                y: { beginAtZero: true, title: { display: true, text: '数量' } }
+            }
+        }
+    });
+    </script>
+    {% endif %}
+
+    <footer>
+        &copy; 2026 LAMMPS KG 系统 • Powered by Python/Flask/Streamlit
+    </footer>
+</div>
+
+</body>
+</html>

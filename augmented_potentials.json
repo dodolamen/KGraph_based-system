@@ -1,0 +1,660 @@
+[
+  {
+    "class": "Material",
+    "text": "Al",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Al material",
+      "lattice_constant": 4.05,
+      "crystal_structure": "fcc"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units metal",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Al"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Al"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Al requires units metal",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Al",
+      "target_entity": "units metal",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Al requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Al",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "EAM",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "EAM potential for Al",
+      "source": "Zope_TD_2003_Al__MO_664470114311_000",
+      "aliases": [
+        "EAM"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Al used_with EAM",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Al",
+      "target_entity": "EAM",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "MEAM",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "MEAM potential for Al",
+      "source": "Lee_BJ_2007_Al__MO_408662856829_000",
+      "aliases": [
+        "MEAM"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Al used_with MEAM",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Al",
+      "target_entity": "MEAM",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "Cu",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Cu material",
+      "lattice_constant": 3.61,
+      "crystal_structure": "fcc"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units metal",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Cu"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Cu"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Cu requires units metal",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Cu",
+      "target_entity": "units metal",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Cu requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Cu",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "EAM",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "EAM potential for Cu",
+      "source": "Mishin_Y_2001_Cu__MO_346334655118_000",
+      "aliases": [
+        "EAM"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Cu used_with EAM",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Cu",
+      "target_entity": "EAM",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "Si",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Si material",
+      "lattice_constant": 5.43,
+      "crystal_structure": "diamond"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units metal",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Si"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Si"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Si requires units metal",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Si",
+      "target_entity": "units metal",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Si requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Si",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "Stillinger-Weber",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "SW potential for Si",
+      "source": "Stillinger_Weber_1985_Si__MO_405512056662_000",
+      "aliases": [
+        "Stillinger-Weber"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Si used_with Stillinger-Weber",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Si",
+      "target_entity": "Stillinger-Weber",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "Tersoff",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Tersoff potential for Si",
+      "source": "Tersoff_1988_Si__MO_245095684881_000",
+      "aliases": [
+        "Tersoff"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Si used_with Tersoff",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Si",
+      "target_entity": "Tersoff",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "Fe",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Fe material",
+      "lattice_constant": 2.87,
+      "crystal_structure": "bcc"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units metal",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Fe"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Fe"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Fe requires units metal",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Fe",
+      "target_entity": "units metal",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Fe requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Fe",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "EAM",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "EAM potential for Fe",
+      "source": "Mendelev_MI_2003_Fe__MO_546673549085_000",
+      "aliases": [
+        "EAM"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Fe used_with EAM",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Fe",
+      "target_entity": "EAM",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "Ar",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Ar material",
+      "lattice_constant": 5.26,
+      "crystal_structure": "fcc"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units real",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Ar"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Ar"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Ar requires units real",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Ar",
+      "target_entity": "units real",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Ar requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Ar",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "Lennard-Jones",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "LJ potential for Ar",
+      "source": "LJ_Ar",
+      "aliases": [
+        "Lennard-Jones"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Ar used_with Lennard-Jones",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Ar",
+      "target_entity": "Lennard-Jones",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "Water",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Water material",
+      "lattice_constant": null,
+      "crystal_structure": null
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units real",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Water"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style full",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Water"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Water requires units real",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Water",
+      "target_entity": "units real",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Water requires atom_style full",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Water",
+      "target_entity": "atom_style full",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "TIP3P",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "TIP3P water model",
+      "source": "TIP3P_water",
+      "aliases": [
+        "TIP3P"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Water used_with TIP3P",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Water",
+      "target_entity": "TIP3P",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Potential",
+    "text": "SPC/E",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "SPC/E water model",
+      "source": "SPCE_water",
+      "aliases": [
+        "SPC/E"
+      ]
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Water used_with SPC/E",
+    "attributes": {
+      "relation_type": "used_with",
+      "source_entity": "Water",
+      "target_entity": "SPC/E",
+      "belongs_to_module": "力场设置"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "Mg",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Mg material",
+      "lattice_constant": null,
+      "crystal_structure": null
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units metal",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Mg"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Mg"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Mg requires units metal",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Mg",
+      "target_entity": "units metal",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Mg requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Mg",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "Ti",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Ti material",
+      "lattice_constant": null,
+      "crystal_structure": null
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units metal",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Ti"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Ti"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Ti requires units metal",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Ti",
+      "target_entity": "units metal",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Ti requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Ti",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "Ni",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "Ni material",
+      "lattice_constant": null,
+      "crystal_structure": null
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units metal",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for Ni"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for Ni"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Ni requires units metal",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Ni",
+      "target_entity": "units metal",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "Ni requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "Ni",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Material",
+    "text": "W",
+    "attributes": {
+      "belongs_to_module": "力场设置",
+      "description": "W material",
+      "lattice_constant": null,
+      "crystal_structure": null
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "units metal",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default units for W"
+    }
+  },
+  {
+    "class": "Parameter",
+    "text": "atom_style atomic",
+    "attributes": {
+      "belongs_to_module": "初始化与建模",
+      "description": "Default atom style for W"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "W requires units metal",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "W",
+      "target_entity": "units metal",
+      "belongs_to_module": "初始化与建模"
+    }
+  },
+  {
+    "class": "Relationship",
+    "text": "W requires atom_style atomic",
+    "attributes": {
+      "relation_type": "requires",
+      "source_entity": "W",
+      "target_entity": "atom_style atomic",
+      "belongs_to_module": "初始化与建模"
+    }
+  }
+]

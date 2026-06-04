@@ -1,0 +1,47 @@
+# === Auto-generated LAMMPS input draft ===
+# Fill placeholders like ${...} before running.
+
+# --- module1_初始化与建模 | Initialize and read system ---
+# Rationale: Fired rule: Ensemble=NVT requires thermostat chain (NVT)
+units ${UNITS}
+atom_style ${ATOM_STYLE}
+read_data ${DATA_FILE}
+
+# --- module2_力场设置 | Force field / potential ---
+# Rationale: Fired rule: Ensemble=NVT requires thermostat chain (NVT)
+pair_style ${PAIR_STYLE}
+pair_coeff ${PAIR_COEFF}
+
+# --- module3_模拟过程控制 | NVT control ---
+# Rationale: Fired rule: Ensemble=NVT requires thermostat chain (NVT)
+timestep ${TIMESTEP}
+fix 1 all nvt temp ${T_START} ${T_STOP} ${TDAMP}
+thermo ${THERMO_EVERY}
+thermo_style custom step temp press pe ke etotal
+run ${NSTEPS}
+
+# --- module4_分析与输出 | Output (log/dump) ---
+# Rationale: Fired rule: Ensemble=NVT requires thermostat chain (NVT)
+log ${LOG_FILE}
+dump 1 all custom ${DUMP_EVERY} ${DUMP_FILE} id type x y z
+dump_modify 1 sort id
+
+# --- module2_力场设置 | 选择势函数与系数 ---
+# Rationale: 材料→势函数属于毕设的“半自动+人工规则”部分：先给推荐，再由用户/模板补齐细节。
+# Recommended potential family for Al: Embedded-atom method (EAM)
+pair_style ${PAIR_STYLE}
+pair_coeff ${PAIR_COEFF}
+
+# --- module3_模拟过程控制 | 系综选择与控温控压（NVT） ---
+# Rationale: NVT：恒粒子数/体积/温度。需要 thermostat（fix nvt）并配合 thermo 输出与 run 步数。
+timestep ${TIMESTEP}
+fix 1 all nvt temp ${T_START} ${T_STOP} ${TDAMP}
+thermo ${THERMO_EVERY}
+thermo_style custom step temp press pe ke etotal
+run ${NSTEPS}
+
+# --- module4_分析与输出 | 输出与后处理 ---
+# Rationale: 为毕设 Demo 提供可视化/调试所需的最基本输出。
+log ${LOG_FILE}
+dump 1 all custom ${DUMP_EVERY} ${DUMP_FILE} id type x y z
+dump_modify 1 sort id

@@ -1,0 +1,84 @@
+body{
+    background:#eef1f6;
+    font-family:Helvetica, Arial, sans-serif;
+    color:#333;
+}
+
+.box{
+    max-width:800px;
+    margin:60px auto;
+    background:#fff;
+    padding:40px 60px;
+    border-radius:20px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);
+}
+
+h2, h3, h4 {
+    color:#004080;
+    margin-top:1.2em;
+}
+
+input, textarea, select {
+    width:100%;
+    padding:10px 14px;
+    margin:6px 0 12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    box-sizing:border-box;
+}
+
+button{
+    padding:10px 24px;
+    border:none;
+    background:#0066cc;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+    transition:background 0.3s;
+}
+
+button:hover{
+    background:#004080;
+}
+
+fieldset{
+    border:1px solid #ccd;
+    padding:15px 20px;
+    border-radius:8px;
+    background:#f9fbfd;
+    margin-bottom:20px;
+}
+
+legend{
+    font-weight:bold;
+    color:#004080;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th, table td{
+    border:1px solid #ddd;
+    padding:8px;
+    text-align:left;
+}
+
+table th{
+    background:#f4f8fb;
+}
+
+.ans{
+    margin-top:20px;
+    font-weight:bold;
+    color:#0066cc;
+}
+
+footer{
+    text-align:center;
+    font-size:0.9em;
+    padding:20px 0;
+    color:#666;
+}

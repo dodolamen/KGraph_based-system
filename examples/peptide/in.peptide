@@ -1,0 +1,30 @@
+# 短肽（Alanine dipeptide）模拟（生物分子经典案例）
+units           real
+atom_style      full
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  charmm
+improper_style  charmm
+
+# 读取多肽拓扑文件（简化版，无需额外数据）
+read_data       peptide.data  # 备注：实际运行需 peptide.data，解析时忽略即可
+
+# CHARMM 力场（多肽专用）
+pair_style      lj/cut/coul/long 10.0
+pair_coeff      * * 0.05 3.5  # 多肽非键参数
+bond_coeff      1 500.0 1.5  # 肽键参数
+angle_coeff     1 50.0 120.0  # 肽键角参数
+
+# 长程库仑相互作用
+kspace_style    pppm 1e-5
+
+# 能量最小化
+min_style       cg
+minimize        1e-4 1e-6 1000 10000
+
+# NVT 模拟（300K，生物分子室温）
+velocity        all create 300.0 12345
+fix             1 all nvt temp 300.0 300.0 100.0
+thermo          100
+dump            1 all atom 100 dump.peptide
+run             1000

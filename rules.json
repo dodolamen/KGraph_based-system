@@ -1,0 +1,365 @@
+[
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "Al"
+    },
+    "action": {
+      "potentials": [
+        "EAM",
+        "MEAM"
+      ],
+      "commands": [
+        "units metal",
+        "atom_style atomic",
+        "pair_style eam/alloy",
+        "pair_coeff * * <eam_file> Al"
+      ],
+      "note": "基于三元组知识，铝金属通常使用EAM或MEAM势函数，需要metal单位和atomic原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "Cu"
+    },
+    "action": {
+      "potentials": [
+        "EAM"
+      ],
+      "commands": [
+        "units metal",
+        "atom_style atomic",
+        "pair_style eam",
+        "pair_coeff * * <eam_file> Cu"
+      ],
+      "note": "基于三元组知识，铜金属通常使用EAM势函数，需要metal单位和atomic原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "Fe"
+    },
+    "action": {
+      "potentials": [
+        "EAM",
+        "MEAM"
+      ],
+      "commands": [
+        "units metal",
+        "atom_style atomic",
+        "pair_style eam",
+        "pair_coeff * * <eam_file> Fe"
+      ],
+      "note": "基于三元组知识，铁金属通常使用EAM或MEAM势函数，需要metal单位和atomic原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "Si"
+    },
+    "action": {
+      "potentials": [
+        "Stillinger-Weber",
+        "Tersoff"
+      ],
+      "commands": [
+        "units metal",
+        "atom_style atomic",
+        "pair_style sw",
+        "pair_coeff * * <sw_file> Si"
+      ],
+      "note": "基于三元组知识，硅通常使用Stillinger-Weber或Tersoff势函数，需要metal单位和atomic原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "Ar"
+    },
+    "action": {
+      "potentials": [
+        "Lennard-Jones"
+      ],
+      "commands": [
+        "units lj",
+        "atom_style atomic",
+        "pair_style lj/cut 2.5",
+        "pair_coeff * * 1.0 1.0 2.5"
+      ],
+      "note": "基于三元组知识，氩气通常作为Lennard-Jones测试系统，需要lj单位和atomic原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "Water"
+    },
+    "action": {
+      "potentials": [
+        "TIP3P",
+        "TIP4P"
+      ],
+      "commands": [
+        "units real",
+        "atom_style full",
+        "pair_style lj/cut/coul/long 10.0",
+        "bond_style harmonic",
+        "angle_style harmonic",
+        "kspace_style pppm 1.0e-4"
+      ],
+      "note": "基于三元组知识，水分子通常使用TIP3P/TIP4P等分子势函数，需要real单位和full原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "SiO2"
+    },
+    "action": {
+      "potentials": [
+        "Buckingham"
+      ],
+      "commands": [
+        "units metal",
+        "atom_style atomic",
+        "pair_style buck/coul/long 10.0",
+        "kspace_style pppm 1.0e-4"
+      ],
+      "note": "基于三元组知识，二氧化硅通常使用Buckingham势函数，需要metal单位和atomic原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "Graphene"
+    },
+    "action": {
+      "potentials": [
+        "AIREBO",
+        "Tersoff",
+        "REBO"
+      ],
+      "commands": [
+        "units metal",
+        "atom_style atomic",
+        "pair_style airebo 3.0",
+        "pair_coeff * * CH.airebo C"
+      ],
+      "note": "基于三元组知识，石墨烯通常使用AIREBO或Tersoff势函数，需要metal单位和atomic原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "PE"
+    },
+    "action": {
+      "potentials": [
+        "OPLS-AA",
+        "TraPPE",
+        "ReaxFF"
+      ],
+      "commands": [
+        "units real",
+        "atom_style full",
+        "pair_style lj/cut/coul/long 10.0",
+        "bond_style harmonic",
+        "angle_style harmonic",
+        "dihedral_style opls",
+        "kspace_style pppm 1.0e-4"
+      ],
+      "note": "基于三元组知识，聚乙烯通常使用OPLS-AA或TraPPE力场，需要real单位和full原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "TiO2"
+    },
+    "action": {
+      "potentials": [
+        "Matsui-Akaogi",
+        "Comb3"
+      ],
+      "commands": [
+        "units metal",
+        "atom_style charge",
+        "pair_style buck/coul/long 10.0",
+        "kspace_style pppm 1.0e-4"
+      ],
+      "note": "基于三元组知识，二氧化钛通常需要长程库仑相互作用，需要metal单位和charge原子风格。"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "Ni-Al"
+    },
+    "action": {
+      "potentials": [
+        "EAM"
+      ],
+      "commands": [
+        "units metal",
+        "atom_style atomic",
+        "pair_style eam/alloy",
+        "pair_coeff * * <eam_file> Ni Al"
+      ],
+      "note": "基于三元组知识，镍铝合金通常使用EAM势函数，需要metal单位和atomic原子风格。"
+    }
+  },
+  {
+    "condition": {"type": "always"},
+    "action": {"potentials": ["lj/cut"], "commands": ["pair_style lj/cut 2.5", "pair_coeff * * 1.0 1.0 2.5"], "note": "未匹配到材料规则时，默认 Lennard-Jones；请按需修改势函数。"}
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "eam"
+    },
+    "action": {
+      "potentials": ["eam"],
+      "commands": [
+        "pair_style eam",
+        "pair_coeff * * Fe_mm.eam Fe",
+        "fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0"
+      ],
+      "note": "Derived from LAMMPS examples for material≈'eam', pair_style=eam; examples: examples\\eam\\in.eam"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "elastic"
+    },
+    "action": {
+      "potentials": ["eam/alloy"],
+      "commands": [
+        "pair_style eam/alloy",
+        "pair_coeff * * Al99.eam.alloy Al",
+        "fix 1 all box/relax iso 0.0 vmax 0.001",
+        "fix 2 all deform 1 x scale ${s} remap v",
+        "fix 3 all nve",
+        "compute 1 all stress/atom NULL",
+        "compute 2 all reduce sum c_1[1] c_1[2] c_1[3]"
+      ],
+      "note": "Derived from LAMMPS examples for material≈'elastic', pair_style=eam/alloy; examples: examples\\elastic\\in.elastic"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "lj"
+    },
+    "action": {
+      "potentials": ["lj/cut"],
+      "commands": [
+        "pair_style lj/cut 3.0",
+        "pair_coeff * * 1.0 1.0",
+        "fix 1 all nvt temp 0.8 0.8 0.1"
+      ],
+      "note": "Derived from LAMMPS examples for material≈'lj', pair_style=lj/cut; examples: examples\\lj\\in.lj"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "melt"
+    },
+    "action": {
+      "potentials": ["eam"],
+      "commands": [
+        "pair_style eam",
+        "pair_coeff * * Cu01.eam Cu",
+        "fix 1 all nvt temp 300.0 1356.0 100.0",
+        "fix 2 all nve"
+      ],
+      "note": "Derived from LAMMPS examples for material≈'melt', pair_style=eam; examples: examples\\melt\\in.melt",
+      "goal_hints": ["melting"]
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "material",
+      "value": "peptide"
+    },
+    "action": {
+      "potentials": ["lj/cut/coul/long"],
+      "commands": [
+        "pair_style lj/cut/coul/long 10.0",
+        "pair_coeff * * 0.05 3.5",
+        "fix 1 all nvt temp 300.0 300.0 100.0"
+      ],
+      "note": "Derived from LAMMPS examples for material≈'peptide', pair_style=lj/cut/coul/long; examples: examples\\peptide\\in.peptide",
+      "goal_hints": ["peptide dynamics"]
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "goal",
+      "value": "min"
+    },
+    "action": {
+      "potentials": ["lj/cut"],
+      "commands": [
+        "pair_style lj/cut 2.5",
+        "pair_coeff 1 1 1.0 1.0 2.5",
+        "fix 1 all nve",
+        "fix 2 all enforce2d"
+      ],
+      "note": "Derived from LAMMPS examples for goal≈'min', pair_style=lj/cut; examples: examples\\min\\in.min"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "goal",
+      "value": "npt"
+    },
+    "action": {
+      "potentials": ["eam/alloy"],
+      "commands": [
+        "pair_style eam/alloy",
+        "pair_coeff * * Cu_u3.eam Cu",
+        "fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0"
+      ],
+      "note": "Derived from LAMMPS examples for goal≈'npt', pair_style=eam/alloy; examples: examples\\npt\\in.npt"
+    }
+  },
+  {
+    "condition": {
+      "type": "contains",
+      "field": "goal",
+      "value": "nvt"
+    },
+    "action": {
+      "potentials": ["lj/cut"],
+      "commands": [
+        "pair_style lj/cut 2.5",
+        "pair_coeff * * 1.0 1.0  # LJ 单位下 ε=1.0, σ=1.0",
+        "fix 1 all nvt temp 1.0 1.0 0.5"
+      ],
+      "note": "Derived from LAMMPS examples for goal≈'nvt', pair_style=lj/cut; examples: examples\\nvt\\in.nvt"
+    }
+  }
+]

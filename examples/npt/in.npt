@@ -1,0 +1,33 @@
+# 铜（Cu）NPT 模拟（控温控压，金属体系经典案例）
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 构建 Cu 晶胞（面心立方，晶格常数 3.615 Å）
+lattice         fcc 3.615
+region          box block 0 10 0 10 0 10
+create_box      1 box
+create_atoms    1 box
+mass            1 63.546  # Cu 原子质量
+
+# EAM 势函数（金属 Cu 精准参数）
+pair_style      eam/alloy
+pair_coeff      * * Cu_u3.eam Cu  # 需配套 Cu_u3.eam 文件（备注：可替换为通用 lj/cut 测试）
+
+# 模拟设置
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check no
+timestep        0.001
+
+# 能量最小化
+min_style       cg
+minimize        1e-4 1e-6 1000 10000
+
+# NPT 系综（300K，1 atm）
+velocity        all create 300.0 12345
+fix             1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0
+
+# 输出
+thermo          100
+dump            1 all atom 100 dump.npt
+run             1000
